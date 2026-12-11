@@ -7,7 +7,7 @@ A minimal Unreal test project for the [DisplayXR Unreal plugin](https://github.c
 - **Unreal Engine 5.7**
 - **Visual Studio 2022** with the "Game development with C++" workload
   - Must include the **.NET Framework 4.6.2+ SDK** and matching targeting pack (installable from the VS Installer under *Individual components*). Without it, Unreal Build Tool fails with `Could not find NetFxSDK install dir` when instantiating its `SwarmInterface` module and no editor target will compile.
-- A 3D display supported by the [DisplayXR OpenXR runtime](https://github.com/DisplayXR/displayxr-shell-releases/releases), or use the built-in `sim_display` driver for development without hardware
+- A 3D display supported by the [DisplayXR OpenXR runtime](https://github.com/DisplayXR/displayxr-runtime/releases), or use the built-in `sim_display` driver for development without hardware
 - **GitHub CLI** (`gh`) authenticated via `gh auth login` — the bootstrap script uses it to download the plugin
 
 ## Quickstart
@@ -28,17 +28,13 @@ A minimal Unreal test project for the [DisplayXR Unreal plugin](https://github.c
 
 ## Plugin Reference
 
-The plugin version consumed by this project is declared in `.displayxr-version` at the repo root:
-
-```
-v0.1.0
-```
+The plugin version consumed by this project is the release tag in `.displayxr-version` at the repo root (for example `v0.13.0`).
 
 Unreal has no native "git URL + tag" package manager (the way Unity's UPM does), so this repo uses a small fetch script against [GitHub Releases](https://github.com/DisplayXR/displayxr-unreal/releases) instead.
 
 ### Testing a different plugin version
 
-1. Edit `.displayxr-version` to the desired tag (e.g. `v0.2.0`).
+1. Edit `.displayxr-version` to the desired tag (any [release](https://github.com/DisplayXR/displayxr-unreal/releases) with a `DisplayXR_5.7.zip` asset).
 2. Re-run `pwsh Scripts/fetch-plugin.ps1`.
 3. Reopen the editor.
 
@@ -59,5 +55,5 @@ The `Plugins/DisplayXR/` path is gitignored either way.
 ## Related Repositories
 
 - [displayxr-unreal](https://github.com/DisplayXR/displayxr-unreal) — the plugin itself
-- [displayxr-runtime](https://github.com/DisplayXR/displayxr-shell-releases) — OpenXR runtime + installer
-- [displayxr-unity-test](https://github.com/DisplayXR/displayxr-unity-test) — Unity equivalent of this project
+- [displayxr-runtime](https://github.com/DisplayXR/displayxr-runtime) — OpenXR runtime + installer
+- [displayxr-unity-samples](https://github.com/DisplayXR/displayxr-unity-samples) — Unity sample projects (the former `displayxr-unity-test`)
